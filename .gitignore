@@ -1,0 +1,5 @@
+# Private: never publish resumes with contact details
+/*.pdf
+*.docx
+.~lock*
+.env

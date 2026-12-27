@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Javaughn Lewis: IT infrastructure and cloud experience, plus documented home lab projects."
+  />
+  <title>Javaughn Lewis | IT Infrastructure &amp; Cloud Portfolio</title>
+
+  <style>
+    :root {
+      --background: #0b1120;
+      --surface: #111a2e;
+      --surface-light: #18243d;
+      --text: #e5edf8;
+      --muted: #9aaac1;
+      --primary: #57d3ff;
+      --secondary: #8b7cff;
+      --border: rgba(255, 255, 255, 0.1);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top right, rgba(87, 211, 255, 0.12), transparent 30rem),
+        var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 17, 32, 0.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 6rem 0;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.05;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      color: var(--background);
+      background: var(--primary);
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(87, 211, 255, 0.2);
+    }
+
+    .button.outline {
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .terminal {
+      overflow: hidden;
+      background: #080d18;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .terminal-bar {
+      display: flex;
+      gap: 7px;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff5f56;
+    }
+
+    .dot:nth-child(2) {
+      background: #ffbd2e;
+    }
+
+    .dot:nth-child(3) {
+      background: #27c93f;
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      color: #b8f7ce;
+      font-family: Consolas, monospace;
+      font-size: 0.9rem;
+    }
+
+    .terminal-body p {
+      margin-bottom: 0.8rem;
+    }
+
+    .terminal-body .command {
+      color: var(--primary);
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(17, 26, 46, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+
+    .skill {
+      padding: 0.45rem 0.75rem;
+      border: 1px solid rgba(87, 211, 255, 0.3);
+      background: rgba(87, 211, 255, 0.08);
+      border-radius: 999px;
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 330px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.2rem;
+      border-radius: 12px;
+      color: var(--background);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.7rem;
+    }
+
+    .project-card p {
+      flex: 1;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1.2rem 0;
+    }
+
+    .project-tags span {
+      color: #c7d3e6;
+      background: var(--surface-light);
+      border-radius: 5px;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .project-link {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .project-card img {
+      display: block;
+      margin-bottom: 1.2rem;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .project-card.featured img {
+      margin-bottom: 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .timeline ul {
+      margin: 1rem 0 0 1.2rem;
+      color: var(--muted);
+    }
+
+    .card .job-dates {
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .second-degree {
+      margin-top: 1rem;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .note h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .note p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact {
+      text-align: center;
+      background: linear-gradient(
+        135deg,
+        rgba(87, 211, 255, 0.1),
+        rgba(139, 124, 255, 0.1)
+      );
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 4rem 1.5rem;
+    }
+
+    .contact p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0.8rem auto 1.5rem;
+    }
+
+    footer {
+      padding: 2rem 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 850px) {
+      .hero,
+      .about-grid,
+      .project-card.featured {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 4rem 0;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        display: none;
+      }
+
+      .projects-grid,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#home">javaughn<span>.lewis</span></a>
+
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#notes">Study Notes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">IT • Infrastructure • Cloud</div>
+
+        <h1>
+          Enterprise IT experience,
+          <span>hands-on labs.</span>
+        </h1>
+
+        <p class="hero-text">
+          I’m Javaughn Lewis. I spent more than eight years at Avanade, starting
+          as a help desk intern and moving into infrastructure consulting. Here I document
+          that work and what I’m building in my home lab.
+        </p>
+
+        <div class="buttons">
+          <a class="button" href="#projects">View My Projects</a>
+          <a class="button outline" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div class="terminal-body">
+          <p><span class="command">$</span> whoami</p>
+          <p>Javaughn Lewis</p>
+
+          <p><span class="command">$</span> focus</p>
+          <p>Infrastructure, cloud and networking</p>
+
+          <p><span class="command">$</span> current_lab</p>
+          <p>Proxmox + OPNsense + Home Assistant</p>
+
+          <p><span class="command">$</span> status</p>
+          <p>Open to work</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">
+          A quick overview of my interests and current technical focus.
+        </p>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>My Approach</h3>
+            <br />
+            <p>
+              I learn by building practical environments, breaking things,
+              troubleshooting problems, and documenting the results. This site
+              serves as both my portfolio and personal technical reference.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Technical Skills</h3>
+
+            <div class="skills">
+              <span class="skill">Microsoft Azure</span>
+              <span class="skill">Microsoft Intune</span>
+              <span class="skill">SCCM</span>
+              <span class="skill">PowerShell</span>
+              <span class="skill">Active Directory</span>
+              <span class="skill">Group Policy</span>
+              <span class="skill">Microsoft Entra ID</span>
+              <span class="skill">Azure DNS</span>
+              <span class="skill">OPNsense</span>
+              <span class="skill">WireGuard</span>
+              <span class="skill">Power BI</span>
+              <span class="skill">Proxmox</span>
+              <span class="skill">Home Assistant</span>
+              <span class="skill">Windows</span>
+              <span class="skill">Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">More than eight years at Avanade, from help desk intern to consultant.</p>
+
+        <div class="timeline">
+          <article class="card">
+            <p class="job-dates">2018 – 2024</p>
+            <h3>Infrastructure Consultant – Systems Engineer</h3>
+            <p>Avanade · Seattle, WA</p>
+            <ul>
+              <li>Assessed client Group Policy settings for migration to Microsoft Intune, using Power BI to show what was ready and recommending fixes for what wasn’t</li>
+              <li>Microsoft FastTrack project</li>
+              <li>Built Azure virtual machines and used PowerShell to move data to the cloud for a Microsoft SCCM migration</li>
+              <li>Security support, managing security tickets</li>
+              <li>Azure administration for Sitecore, including site maintenance and Azure alerts</li>
+              <li>Sitecore 8 to 9 database migration proof of concept, tuning Azure hardware to speed up the migration</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="job-dates">2016 – 2018</p>
+            <h3>Help Desk Support Technician (Internship)</h3>
+            <p>Avanade · Seattle, WA</p>
+            <ul>
+              <li>Part of the team that upgraded or reimaged 4,500 workstations in three months for Windows 10</li>
+              <li>Resolved hardware, software and connectivity issues in person, by phone and by email</li>
+              <li>Managed Active Directory accounts and BitLocker recovery key lookups</li>
+              <li>Tracked incidents and assets in System Center Service Manager</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="job-dates">Education</p>
+            <h3>BS, Information Technology and Systems</h3>
+            <p>University of Washington Tacoma · 2017</p>
+            <h3 class="second-degree">AAS, Web Development</h3>
+            <p>Bates Technical College · 2014</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">
+          Practical projects designed to develop real-world technical skills.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card featured">
+            <img src="projects/passport-pilot/images/passport-fuel-card.png" alt="Dashboard card with a 3D Honda Passport and a simulated 62% fuel level" />
+            <div>
+              <h3>Passport Pilot</h3>
+              <p>
+                An Android app and Home Assistant integration for my 2023 Honda
+                Passport. A Python bridge reads fuel level and engine status over
+                Bluetooth and publishes them by MQTT, so I can see live data from
+                the car on my phone. It only reads and can’t control the car.
+              </p>
+
+              <div class="project-tags">
+                <span>Python</span>
+                <span>MQTT</span>
+                <span>Home Assistant</span>
+                <span>Kotlin</span>
+                <span>ESP32</span>
+              </div>
+
+              <a class="project-link" href="projects/passport-pilot/index.html">View project →</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img src="projects/wireguard-ddns/images/homelab.webp" alt="Illustration of a home lab connected to the cloud" />
+            <h3>Dynamic DNS for WireGuard</h3>
+            <p>
+              Automated DNS updates for my home VPN, then traced a silent update
+              failure through the provider’s Python code to a hostname format error.
+            </p>
+
+            <div class="project-tags">
+              <span>OPNsense</span>
+              <span>WireGuard</span>
+              <span>Azure DNS</span>
+              <span>Entra ID</span>
+            </div>
+
+            <a class="project-link" href="projects/wireguard-ddns/index.html">View project →</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon">HL</div>
+            <h3>Home Lab</h3>
+            <p>
+              A dedicated OPNsense firewall and a Proxmox server running Home
+              Assistant and Apache Guacamole on separate virtual machines, with
+              separate access points for streaming and IoT devices.
+            </p>
+
+            <div class="project-tags">
+              <span>Proxmox</span>
+              <span>OPNsense</span>
+              <span>Guacamole</span>
+              <span>Home Assistant</span>
+            </div>
+
+            <a class="project-link" href="projects/home-lab/index.html">View project →</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon">WD</div>
+            <h3>Independent Artist Website</h3>
+            <p>
+              A responsive portfolio site for my brother, an independent music
+              artist, with a biography, filterable photo gallery and mobile
+              navigation. In progress.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="container">
+        <h2 class="section-title">Study Notes</h2>
+        <p class="section-subtitle">
+          Quick technical references for topics I am learning and reviewing.
+        </p>
+
+        <div class="notes-grid">
+          <div class="note">
+            <h3>Linux Commands</h3>
+            <p>File management, permissions, processes, services, and logs.</p>
+          </div>
+
+          <div class="note">
+            <h3>Networking</h3>
+            <p>TCP/IP, subnetting, DNS, DHCP, VLANs, and troubleshooting.</p>
+          </div>
+
+          <div class="note">
+            <h3>PowerShell</h3>
+            <p>Useful commands for Windows administration and automation.</p>
+          </div>
+
+          <div class="note">
+            <h3>Cybersecurity</h3>
+            <p>Hardening, authentication, scanning, monitoring, and defense.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="contact">
+        <h2>Let’s Connect</h2>
+        <p>
+          I’m looking for systems administration, endpoint management, cloud
+          and infrastructure opportunities.
+        </p>
+
+        <div class="buttons" style="justify-content: center;">
+          <a class="button" href="mailto:Javaughn.lewis@outlook.com">Email Me</a>
+          <a class="button outline" href="https://www.linkedin.com/in/jlewis86/">LinkedIn</a>
+          <a class="button outline" href="https://github.com/Javaughn-Dev">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Javaughn Lewis. Built for learning, documenting, and growing.
+    </div>
+  </footer>
+</body>
+</html>

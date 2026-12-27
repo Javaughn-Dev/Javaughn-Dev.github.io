@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passport Pilot | Javaughn Lewis</title><style>*{box-sizing:border-box}body{background:#081728;color:#dae6f1;margin:0;font:18px/1.62 system-ui}article{max-width:1100px;margin:auto;padding:6vw 5vw}p,h2{max-width:710px;margin:1em auto}h1{font: bold clamp(36px,5.6vw,72px)/1.04 Georgia;color:white;letter-spacing:-.035em;max-width:950px;margin:.4em 0}header,h2{color:#79dfd8}header{font: bold 14px monospace;letter-spacing:.13em}h1+p{font-size:1.16em;margin-left:0;max-width:840px}h2{font-size:1.45em;line-height:1.2;margin-top:1.6em}img{width:100%;display:block;border-radius:10px}p:has(img){max-width:none;margin:2em 0}code{color:#ffca91}p:last-child{font-size:.8em;border-top:1px solid #405464;padding-top:1em;color:#b2c1d2}</style><style>a{color:#79dfd8}.shot{max-width:500px;margin:2em auto}pre{max-width:710px;margin:1.5em auto;padding:1em;background:#0d2238;border-radius:10px;white-space:pre-wrap;font-size:.85em}ul{max-width:710px;margin:1em auto;padding-left:1.2em}</style><article><header><a href="../../index.html#projects" style="color:inherit">← JAVAUGHN LEWIS</a>  /  IOT AND ANDROID</header><h1>Seeing live data from my car in my own app</h1>
+<p>Passport Pilot is an Android app and Home Assistant integration for my 2023 Honda Passport. It shows the fuel level and whether the engine is running, next to a 3D model of the car.</p>
+<img class="shot" src="images/passport-fuel-card.png" alt="Dashboard card with a 3D Honda Passport and a simulated 62% fuel level">
+<h2>How it works</h2>
+<pre>Car → Bluetooth adapter → Python bridge → MQTT → Home Assistant → Android app</pre>
+<p>A Python bridge on my laptop asks the car’s diagnostic port for fuel level and engine speed, then publishes the results to Home Assistant every 30 seconds. The Android app reads them from Home Assistant. Nothing in the project can control the car.</p>
+<h2>Two problems I worked through</h2>
+<p><strong>The adapter wasn’t using the connection I expected.</strong> The phone-style Bluetooth Low Energy approach didn’t work. The adapter needed Bluetooth Classic, and the first live reading of 28.6% matched the dashboard.</p>
+<p><strong>Engine speed sometimes showed as unknown.</strong> Two controllers in the car answer the same question, and their answers differed by a few RPM. The first version required an exact match, so it threw away good readings.</p>
+<h2>Never show a guess as a fact</h2>
+<p>A missing answer is shown as unavailable, never as an empty tank or a stopped engine. Readings expire after 90 seconds, and simulated data is always labelled. The image above is a simulated reading.</p>
+<h2>Where it stands</h2>
+<ul><li>Live fuel and engine data has been confirmed on my phone with the car parked.</li><li>An ESP32 is being tested to replace the laptop in the car.</li><li>Long runs and use while driving are untested.</li></ul>
+<p><a href="https://github.com/Javaughn-Dev/passport-pilot">See the code and test notes on GitHub</a></p>
+<p>I built this with AI coding tools. I set the goals and safety rules, and tested it with the real car.</p>
+<p><em>Javaughn Lewis · Personal project · Not affiliated with Honda.</em></p>
+</article></html>
